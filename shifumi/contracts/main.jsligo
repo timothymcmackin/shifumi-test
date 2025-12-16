@@ -27,7 +27,13 @@ const find_me_a_name = (sessionId : nat, missing_players : list<Session.player>,
 
     assert_with_error( List.size(missing_players) == 1n, Errors.no_winner);
 
-    const loser = Option.value_with_error(List.head(missing_players));
+    // Type Session.player is equivalent to address
+
+    const loser_opt = List.head(missing_players);
+
+    const loser = Option.value_with_error(loser_opt); // throws
+    // Invalid arguments.\nThese types cannot be compared: \"address\" and \"option (^a) -> ^a\".\nHint: \"^a\" represent placeholder type(s).
+
     let winners_list : list<address> = ListUtils.remove(( (a : address) => a == loser), current_session.players, (list([]) as list<address>));
     let winner : address = Option.value_with_error(List.head(winners_list));
     let new_current_session : Session.t = {...current_session, result:Winner(winner) };
